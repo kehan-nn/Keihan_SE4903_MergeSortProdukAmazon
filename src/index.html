@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urutan Transaksi Superstore</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; color: #1d2433; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 2px solid #1d2433; padding-bottom: 4px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  button { padding: 8px 14px; border: 1px solid #1d2433; background: #fff; cursor: pointer; font: inherit; }
+  button.primary { background: #1d2433; color: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; margin: 10px 0; }
+  th, td { border: 1px solid #c9ced8; padding: 5px 8px; text-align: left; }
+  th { background: #eef0f4; }
+  canvas { max-width: 100%; border: 1px solid #c9ced8; margin: 6px 0; }
+  #status { font-size: .9rem; color: #555; }
+</style>
+</head>
+<body>
+<h1>Urutan Transaksi berdasarkan Nilai Penjualan</h1>
+<p>Dataset: Superstore. Algoritma: Insertion Sort (iteratif) dan Merge Sort (rekursif).</p>
+
+<h2>1. Muat dataset</h2>
+<div class="row">
+  <input type="file" id="csv" accept=".csv">
+  <span id="status">Belum ada data.</span>
+</div>
+
+<h2>2. Urutkan transaksi</h2>
+<div class="row">
+  <label>Algoritma
+    <select id="algo"><option>Insertion Sort</option><option>Merge Sort</option></select></label>
+  <label>Urutan
+    <select id="order"><option value="asc">Sales kecil ke besar</option><option value="desc">Sales besar ke kecil</option></select></label>
+  <button class="primary" id="btnSort">Urutkan</button>
+</div>
+<p id="sortInfo"></p>
+<table id="tbl"><thead><tr><th>#</th><th>Order ID</th><th>Category</th><th>Discount</th><th>Sales</th></tr></thead><tbody></tbody></table>
+
+<h2>3. Uji running time</h2>
+<div class="row"><button class="primary" id="btnBench">Jalankan pengujian</button><span id="benchStatus"></span></div>
+<div id="benchOut"></div>
+
+<script src="sorters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
